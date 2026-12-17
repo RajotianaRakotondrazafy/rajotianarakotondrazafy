@@ -1,0 +1,116 @@
+@import 'tailwindcss';
+
+/*
+ * Palette « Migration »
+ *  - ardoise / papier gris froid : la base
+ *  - indigo (dérivé de la couleur de PHP) : le code moderne, les liens, l'action
+ *  - ocre « signalisation chantier » : le legacy, ce qui est retiré
+ */
+:root {
+  --paper: #eceef1;
+  --surface: #f8f9fa;
+  --ink: #18202b;
+  --muted: #535d6b;
+  --line: #cbd1d8;
+  --indigo: #464fa3;
+  --indigo-soft: #dfe1f4;
+  --ochre: #8f5c06;
+  --ochre-soft: #f3e6cf;
+  --on-indigo: #ffffff;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #171c24;
+    --surface: #1f2530;
+    --ink: #e5e8ed;
+    --muted: #9ba5b3;
+    --line: #333c49;
+    --indigo: #a5acf2;
+    --indigo-soft: #2a2f52;
+    --ochre: #e3ac4f;
+    --ochre-soft: #3a2f1c;
+    --on-indigo: #171c24;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --paper: #171c24;
+  --surface: #1f2530;
+  --ink: #e5e8ed;
+  --muted: #9ba5b3;
+  --line: #333c49;
+  --indigo: #a5acf2;
+  --indigo-soft: #2a2f52;
+  --ochre: #e3ac4f;
+  --ochre-soft: #3a2f1c;
+  --on-indigo: #171c24;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-indigo: var(--indigo);
+  --color-indigo-soft: var(--indigo-soft);
+  --color-ochre: var(--ochre);
+  --color-ochre-soft: var(--ochre-soft);
+  --color-on-indigo: var(--on-indigo);
+
+  --font-sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 106.25%; /* 17px */
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--paper);
+    min-height: 100vh;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background: var(--indigo);
+    color: var(--on-indigo);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
